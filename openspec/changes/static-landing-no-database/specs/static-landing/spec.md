@@ -1,10 +1,10 @@
 ## ADDED Requirements
 
 ### Requirement: Landing estática sem dependências externas
-A página inicial `/` SHALL ser renderizada sem banco de dados, sem autenticação e sem nenhuma variável de ambiente, e SHALL ser pré-renderizada como estática no build.
+A página inicial `/` SHALL ser renderizada sem banco de dados e sem autenticação, e SHALL ser pré-renderizada como estática no build.
 
-#### Scenario: Build sem variáveis de ambiente
-- **WHEN** `npm run build` roda sem nenhuma variável de ambiente configurada
+#### Scenario: Build sem banco
+- **WHEN** `npm run build` roda sem nenhuma variável de banco de dados configurada
 - **THEN** o build termina com sucesso e a rota `/` aparece como estática
 
 #### Scenario: Seções exibidas
@@ -26,12 +26,12 @@ Os botões "Coaching 1:1" e "Análise de Partida" SHALL abrir o WhatsApp do Titi
 - **WHEN** o visitante clica em "Agendar" no card Coaching 1:1 ou no card Análise de Partida
 - **THEN** o WhatsApp abre em uma nova aba, já com a conversa com o número do Titiltei
 
-### Requirement: Download direto do PDF
-O botão do card "PDF Guia do Shaco" SHALL baixar o arquivo `/guia-shaco.pdf` diretamente, sem pagamento nem cadastro.
+### Requirement: Compra do PDF na landing
+O botão "Comprar" do card "PDF Guia do Shaco" SHALL abrir o modal de pagamento descrito na capability `pdf-checkout`.
 
-#### Scenario: Visitante clica em Baixar
-- **WHEN** o visitante clica em "Baixar" no card PDF Guia do Shaco
-- **THEN** o navegador baixa `/guia-shaco.pdf`
+#### Scenario: Visitante clica em Comprar
+- **WHEN** o visitante clica em "Comprar" no card PDF Guia do Shaco
+- **THEN** abre o modal com as opções Cartão de Crédito e PIX
 
 ### Requirement: Matchups a partir de dados estáticos
 A seção de matchups SHALL ler os dados de `src/data/matchups`, sem chamadas a API.
@@ -41,7 +41,7 @@ A seção de matchups SHALL ler os dados de `src/data/matchups`, sem chamadas a 
 - **THEN** o painel de detalhes abre com estratégia e dicas, sem requisição de rede
 
 ### Requirement: Rotas da antiga plataforma redirecionam para a home
-Os caminhos `/lobby`, `/login`, `/register`, `/planos`, `/admin`, `/checkout` e os subcaminhos deles SHALL redirecionar para `/`.
+Os caminhos `/lobby`, `/login`, `/register`, `/planos`, `/admin`, `/dashboard`, `/preview` e os subcaminhos deles SHALL redirecionar para `/`.
 
 #### Scenario: Visitante acessa link antigo
 - **WHEN** um visitante acessa `/lobby/explorar`

@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const legacyPrefixes = ["lobby", "login", "register", "planos", "admin", "checkout", "dashboard", "preview"];
+const legacyPrefixes = ["lobby", "login", "register", "planos", "admin", "dashboard", "preview"];
 
 const nextConfig: NextConfig = {
   async redirects() {

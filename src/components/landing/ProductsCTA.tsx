@@ -1,4 +1,6 @@
-import { PDF_URL, WHATSAPP_URL } from '@/lib/links'
+import { WHATSAPP_URL } from '@/lib/links'
+import { isPixEnabled } from '@/lib/woovi'
+import PdfBuyButton from './PdfBuyButton'
 
 const CoachingIcon = () => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -92,13 +94,9 @@ export default function ProductsCTA() {
               <p className="text-xs uppercase tracking-[0.2em] font-semibold text-white/40 mb-1">PDF Guia do Shaco</p>
               <p className="text-white/70 text-sm leading-relaxed">Material completo em PDF para estudar no seu ritmo.</p>
             </div>
-            <a
-              href={PDF_URL}
-              download
-              className="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white active:bg-white/10 text-white font-black uppercase tracking-wider text-sm px-4 py-2.5 rounded-lg transition-colors"
-            >
-              Baixar <ArrowIcon />
-            </a>
+            <PdfBuyButton pixEnabled={isPixEnabled()}>
+              Comprar <ArrowIcon />
+            </PdfBuyButton>
           </div>
 
         </div>

@@ -19,3 +19,13 @@
 
 - [x] 3.1 Remover as dependências não usadas do `package.json` e trocar o build para `next build`
 - [x] 3.2 Rodar `npm install`, `npm run lint` e `npm run build` sem variáveis de ambiente e confirmar que `/` sai estática
+
+## 4. Compra do PDF sem banco
+
+- [x] 4.1 Reinstalar `stripe` e `resend`; criar `src/lib/{pdf-product,stripe,woovi,email}.ts`
+- [x] 4.2 Criar `POST /api/checkout/session` e `POST /api/stripe/webhook` (com envio de e-mail)
+- [x] 4.3 Criar `POST /api/checkout/pix`, `GET /api/checkout/pix/status` e `POST /api/woovi/webhook` (com envio de e-mail)
+- [x] 4.4 Criar as páginas `/checkout/sucesso` (verificação no Stripe) e `/checkout/cancelado`
+- [x] 4.5 Restaurar o `PdfPaymentModal` sem login nem "já comprado" e ligá-lo ao botão "Comprar" via Client Component
+- [x] 4.6 Remover `/checkout` dos redirects e `PDF_URL` de `links.ts`; o CTA do MatchupGrid volta a apontar para `#pricing`
+- [x] 4.7 Lint e build
