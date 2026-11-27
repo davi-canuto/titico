@@ -1,16 +1,13 @@
 import type { NextConfig } from "next";
 
+const legacyPrefixes = ["lobby", "login", "register", "planos", "admin", "checkout", "dashboard", "preview"];
+
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "**" },
-    ],
-  },
   async redirects() {
-    return [
-      { source: "/dashboard", destination: "/lobby", permanent: true },
-      { source: "/dashboard/:path*", destination: "/lobby/:path*", permanent: true },
-    ]
+    return legacyPrefixes.flatMap((p) => [
+      { source: `/${p}`, destination: "/", permanent: false },
+      { source: `/${p}/:path*`, destination: "/", permanent: false },
+    ]);
   },
 };
 

@@ -1,9 +1,4 @@
-'use client'
-
-import { useState } from 'react'
-import PdfPaymentModal from './PdfPaymentModal'
-import BookingPaymentModal from './BookingPaymentModal'
-
+import { PDF_URL, WHATSAPP_URL } from '@/lib/links'
 
 const CoachingIcon = () => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -36,22 +31,9 @@ const ArrowIcon = () => (
   </svg>
 )
 
-interface Props {
-  isAuthenticated: boolean
-  productsBySlug: Record<string, { id: string; calSlug: string }>
-  pdfProductId: string | null
-  pixEnabled: boolean
-}
-
-export default function ProductsCTA({ isAuthenticated, productsBySlug, pdfProductId, pixEnabled }: Props) {
-  const [pdfModalOpen, setPdfModalOpen] = useState(false)
-  const [bookingModal, setBookingModal] = useState<{ productId: string; calSlug: string; productName: string } | null>(null)
-
-  const coaching = productsBySlug['coaching-1x1']
-  const analise = productsBySlug['analise-partida']
-
+export default function ProductsCTA() {
   return (
-    <section className="py-20 bg-[#111111]">
+    <section id="pricing" className="py-20 bg-[#111111] scroll-mt-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         <div className="mb-10">
@@ -72,13 +54,14 @@ export default function ProductsCTA({ isAuthenticated, productsBySlug, pdfProduc
               <p className="text-xs uppercase tracking-[0.2em] font-semibold text-white/40 mb-1">Coaching 1:1</p>
               <p className="text-white/70 text-sm leading-relaxed">Sessão individual com o Titiltei. Foco total no seu jogo.</p>
             </div>
-            <button
-              onClick={() => coaching?.calSlug && setBookingModal({ productId: coaching.id, calSlug: coaching.calSlug, productName: 'Coaching 1:1' })}
-              disabled={!coaching?.calSlug}
-              className="inline-flex items-center justify-center gap-2 bg-[#e3001b] hover:bg-[#b50015] active:bg-[#900010] text-white font-black uppercase tracking-wider text-sm px-4 py-2.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#e3001b] hover:bg-[#b50015] active:bg-[#900010] text-white font-black uppercase tracking-wider text-sm px-4 py-2.5 rounded-lg transition-colors"
             >
               Agendar <ArrowIcon />
-            </button>
+            </a>
           </div>
 
           {/* Análise de Partida */}
@@ -90,13 +73,14 @@ export default function ProductsCTA({ isAuthenticated, productsBySlug, pdfProduc
               <p className="text-xs uppercase tracking-[0.2em] font-semibold text-white/40 mb-1">Análise de Partida</p>
               <p className="text-white/70 text-sm leading-relaxed">Manda sua partida, o Titiltei analisa e te diz o que melhorar.</p>
             </div>
-            <button
-              onClick={() => analise?.calSlug && setBookingModal({ productId: analise.id, calSlug: analise.calSlug, productName: 'Análise de Partida' })}
-              disabled={!analise?.calSlug}
-              className="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white active:bg-white/10 text-white font-black uppercase tracking-wider text-sm px-4 py-2.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white active:bg-white/10 text-white font-black uppercase tracking-wider text-sm px-4 py-2.5 rounded-lg transition-colors"
             >
               Agendar <ArrowIcon />
-            </button>
+            </a>
           </div>
 
           {/* PDF Guia */}
@@ -108,37 +92,17 @@ export default function ProductsCTA({ isAuthenticated, productsBySlug, pdfProduc
               <p className="text-xs uppercase tracking-[0.2em] font-semibold text-white/40 mb-1">PDF Guia do Shaco</p>
               <p className="text-white/70 text-sm leading-relaxed">Material completo em PDF para estudar no seu ritmo.</p>
             </div>
-            <button
-              onClick={() => pdfProductId && setPdfModalOpen(true)}
-              disabled={!pdfProductId}
-              className="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white active:bg-white/10 text-white font-black uppercase tracking-wider text-sm px-4 py-2.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            <a
+              href={PDF_URL}
+              download
+              className="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white active:bg-white/10 text-white font-black uppercase tracking-wider text-sm px-4 py-2.5 rounded-lg transition-colors"
             >
-              Comprar <ArrowIcon />
-            </button>
+              Baixar <ArrowIcon />
+            </a>
           </div>
 
         </div>
       </div>
-
-      <PdfPaymentModal
-        open={pdfModalOpen}
-        onClose={() => setPdfModalOpen(false)}
-        productId={pdfProductId ?? ''}
-        isAuthenticated={isAuthenticated}
-        pixEnabled={pixEnabled}
-      />
-
-      {bookingModal && (
-        <BookingPaymentModal
-          open={true}
-          onClose={() => setBookingModal(null)}
-          productId={bookingModal.productId}
-          calSlug={bookingModal.calSlug}
-          productName={bookingModal.productName}
-          isAuthenticated={isAuthenticated}
-          pixEnabled={pixEnabled}
-        />
-      )}
     </section>
   )
 }

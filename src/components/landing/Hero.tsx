@@ -27,7 +27,7 @@ export default function Hero() {
       <div className="relative z-10 w-full mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-16 flex flex-col items-center text-center">
 
         <p className="text-white/50 text-[10px] sm:text-xs uppercase tracking-[0.25em] mb-3 font-semibold">
-          Lobby do Titiltei
+          Titiltei
         </p>
 
         <h1 className="font-black uppercase leading-none tracking-tight">
@@ -36,7 +36,7 @@ export default function Hero() {
         </h1>
 
         <p className="mt-3 sm:mt-5 text-[clamp(0.65rem,2.8vw,1.1rem)] text-white/55 uppercase tracking-[0.2em] font-light">
-          Acesse o Lobby e domine a jungle
+          Domine a jungle com Shaco
         </p>
 
         <div className="mt-4 flex gap-2 sm:gap-3 flex-wrap justify-center">
@@ -54,7 +54,7 @@ export default function Hero() {
             href="#pricing"
             className="bg-[#e3001b] hover:bg-[#b50015] active:bg-[#900010] text-white font-black uppercase tracking-wider text-xs sm:text-sm lg:text-base px-5 sm:px-7 py-3.5 sm:py-4 rounded-lg transition-colors whitespace-nowrap shadow-lg shadow-red-900/30"
           >
-            Entrar no Lobby
+            Ver Produtos
           </a>
           <a
             href="#matchups"

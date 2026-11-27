@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { matchups, lockedMatchups } from '@/data/matchups'
 import { Difficulty, Matchup } from '@/lib/matchup-types'
 import MatchupPanel from './MatchupPanel'
+import { PDF_URL } from '@/lib/links'
 
 const DDRAGON = 'https://ddragon.leagueoflegends.com/cdn/15.5.1'
 
@@ -221,10 +222,11 @@ export default function MatchupGrid() {
             INCLUINDO BUILD E RUNA
           </p>
           <a
-            href="#pricing"
+            href={PDF_URL}
+            download
             className="inline-flex items-center gap-2 bg-[#e3001b] hover:bg-[#b50015] text-white font-black uppercase tracking-wider text-sm px-7 py-4 rounded-xl transition-colors shadow-lg shadow-red-900/30"
           >
-            Entrar no Lobby
+            Baixar o Guia Completo
           </a>
         </div>
       </div>

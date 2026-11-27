@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
 
 const navLinks = [
   { label: 'Matchups', href: '#matchups' },
@@ -9,11 +8,7 @@ const navLinks = [
   { label: 'Produtos', href: '#pricing' },
 ]
 
-interface Props {
-  isAuthenticated: boolean
-}
-
-export default function LandingHeader({ isAuthenticated }: Props) {
+export default function LandingHeader() {
   const [open, setOpen] = useState(false)
 
   return (
@@ -38,21 +33,6 @@ export default function LandingHeader({ isAuthenticated }: Props) {
 
         <div className="hidden md:flex flex-1 items-center justify-end gap-4">
           <SocialLinks />
-          {isAuthenticated ? (
-            <Link
-              href="/lobby"
-              className="bg-[#e3001b] hover:bg-[#b50015] active:bg-[#900010] text-white font-black uppercase tracking-wider text-sm px-4 py-2 rounded-lg transition-colors"
-            >
-              Entrar no Lobby
-            </Link>
-          ) : (
-            <Link
-              href="/login"
-              className="bg-[#e3001b] hover:bg-[#b50015] active:bg-[#900010] text-white font-black uppercase tracking-wider text-sm px-4 py-2 rounded-lg transition-colors"
-            >
-              Entrar
-            </Link>
-          )}
         </div>
 
         {/* Mobile menu button */}
@@ -76,23 +56,6 @@ export default function LandingHeader({ isAuthenticated }: Props) {
               {l.label}
             </a>
           ))}
-          {isAuthenticated ? (
-            <Link
-              href="/lobby"
-              onClick={() => setOpen(false)}
-              className="bg-[#e3001b] text-white text-sm font-black uppercase tracking-wider px-4 py-2 rounded-lg text-center"
-            >
-              Entrar no Lobby
-            </Link>
-          ) : (
-            <Link
-              href="/login"
-              onClick={() => setOpen(false)}
-              className="bg-[#e3001b] text-white text-sm font-black uppercase tracking-wider px-4 py-2 rounded-lg text-center"
-            >
-              Entrar
-            </Link>
-          )}
           <div className="flex gap-3">
             <SocialLinks />
           </div>
