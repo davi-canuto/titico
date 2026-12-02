@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
 import { randomUUID } from "crypto"
 import { createCharge, isPixEnabled } from "@/lib/woovi"
-import { PDF_PRODUCT, isValidEmail } from "@/lib/pdf-product"
+import { PDF_PRODUCT, isPdfSaleOpen, isValidEmail } from "@/lib/pdf-product"
 
 export async function POST(req: NextRequest) {
+  if (!isPdfSaleOpen()) {
+    return NextResponse.json({ error: "SALES_PAUSED" }, { status: 503 })
+  }
+
   if (!isPixEnabled()) {
     return NextResponse.json({ error: "PIX_DISABLED" }, { status: 503 })
   }

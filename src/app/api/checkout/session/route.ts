@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getStripe, buildPaymentIntentData } from "@/lib/stripe"
-import { PDF_PRODUCT } from "@/lib/pdf-product"
+import { PDF_PRODUCT, isPdfSaleOpen } from "@/lib/pdf-product"
 
 export async function POST(req: NextRequest) {
+  if (!isPdfSaleOpen()) {
+    return NextResponse.json({ error: "SALES_PAUSED" }, { status: 503 })
+  }
+
   const appUrl = process.env.APP_URL ?? req.nextUrl.origin
 
   try {

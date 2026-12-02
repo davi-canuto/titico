@@ -1,8 +1,12 @@
 export const PDF_PRODUCT = {
   key: "pdf-guia-shaco",
   name: "PDF Guia Shaco AD",
-  priceCentavos: 2990,
+  priceCentavos: 3990,
 } as const
+
+export function isPdfSaleOpen(): boolean {
+  return process.env.PDF_SALES_ENABLED === "true"
+}
 
 export function getPdfDelivery(): { url: string; password: string | null } | null {
   const url = process.env.PDF_DOWNLOAD_URL

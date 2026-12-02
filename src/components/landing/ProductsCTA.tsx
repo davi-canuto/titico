@@ -1,5 +1,6 @@
 import { WHATSAPP_URL } from '@/lib/links'
 import { isPixEnabled } from '@/lib/woovi'
+import { isPdfSaleOpen } from '@/lib/pdf-product'
 import PdfBuyButton from './PdfBuyButton'
 
 const CoachingIcon = () => (
@@ -94,7 +95,7 @@ export default function ProductsCTA() {
               <p className="text-xs uppercase tracking-[0.2em] font-semibold text-white/40 mb-1">PDF Guia do Shaco</p>
               <p className="text-white/70 text-sm leading-relaxed">Material completo em PDF para estudar no seu ritmo.</p>
             </div>
-            <PdfBuyButton pixEnabled={isPixEnabled()}>
+            <PdfBuyButton pixEnabled={isPixEnabled()} salesPaused={!isPdfSaleOpen()}>
               Comprar <ArrowIcon />
             </PdfBuyButton>
           </div>
